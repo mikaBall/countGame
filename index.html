@@ -83,7 +83,7 @@
             font-weight: 500;
         }
 
-        .answer-section > div {
+        .answer-section>div {
             display: flex;
             gap: 12px;
             justify-content: center;
@@ -141,7 +141,7 @@
             width: 100%;
         }
 
-        .settings-form > div {
+        .settings-form>div {
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -185,12 +185,18 @@
             padding: 12px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .settings-form .checkbox-group:hover {
             background: rgba(255, 255, 255, 0.15);
+        }
+
+        .settings-form .checkbox-group.checked {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
         }
 
         .settings-form .checkbox-group label {
@@ -221,7 +227,8 @@
             <div class="answer-section">
                 <label for="user-answer">What's the sum?</label>
                 <div>
-                    <input type="number" name="user-answer" id="user-answer" placeholder="?" onkeypress="handleEnterKey(event)">
+                    <input type="number" name="user-answer" id="user-answer" placeholder="?"
+                        onkeypress="handleEnterKey(event)">
                     <input type="button" onclick="checkAnswer()" value="Submit">
                 </div>
                 <input type="button" onclick="resetGame()" value="Reset" style="margin-top: 1rem; width: 100%;">
@@ -229,8 +236,12 @@
         </div>
         <div class="settings-form">
             <div>
-                <label for="animation-speed">Animation Speed (ms)</label>
+                <label for="animation-speed">Time on Screen (ms)</label>
                 <input type="number" name="animation-speed" id="animation-speed" value="1000" step="100" min="100">
+            </div>
+            <div>
+                <label for="pause-speed">Time Between numbers (ms)</label>
+                <input type="number" name="pause-speed" id="pause-speed" value="100" step="10" min="1">
             </div>
             <div>
                 <label for="number-count">Numbers to Add</label>
@@ -238,7 +249,7 @@
             </div>
             <div class="checkbox-group" onclick="toggleCheckbox(event)">
                 <input type="checkbox" name="include-negative" id="include-negative">
-                <label for="include-negative">Include Negative Numbers</label>
+                <label>Include Negative Numbers</label>
             </div>
             <input type="button" value="Start Challenge" onclick="startGame()">
         </div>
@@ -253,6 +264,7 @@
             toggleDisplay(true);
 
             const animationSpeed = parseInt(document.getElementById('animation-speed').value);
+            const pauseSpeed = parseInt(document.getElementById('pause-speed').value);
             const numberCount = parseInt(document.getElementById('number-count').value);
             const includeNegative = document.getElementById('include-negative').checked;
 
@@ -269,13 +281,13 @@
                     // Clear the display after showing the number briefly
                     setTimeout(() => {
                         numberDisplay.innerHTML = '';
-                    }, animationSpeed * 0.6);
-                }, animationSpeed * i);
+                    }, animationSpeed);
+                }, (animationSpeed + pauseSpeed) * i);
 
                 correctSum += randomNumber;
             }
 
-            const totalDelay = animationSpeed * numberCount;
+            const totalDelay = (animationSpeed + pauseSpeed) * numberCount;
             setTimeout(() => {
                 toggleDisplay(false);
             }, totalDelay);
@@ -336,13 +348,19 @@
         }
 
         const toggleCheckbox = (event) => {
+            const checkbox = document.getElementById('include-negative');
+            const checkboxGroup = event.currentTarget;
+
             // If the click was directly on the checkbox, let it handle itself
             if (event.target.type === 'checkbox') {
+                // Update the visual state
+                checkboxGroup.classList.toggle('checked', checkbox.checked);
                 return;
             }
+
             // Otherwise, toggle the checkbox programmatically
-            const checkbox = document.getElementById('include-negative');
             checkbox.checked = !checkbox.checked;
+            checkboxGroup.classList.toggle('checked', checkbox.checked);
         }
     </script>
 
