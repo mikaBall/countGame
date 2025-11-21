@@ -153,6 +153,40 @@
             font-weight: 500;
         }
 
+        .number-input-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .number-input-wrapper button {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .number-input-wrapper button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+        }
+
+        .number-input-wrapper button:active {
+            transform: scale(0.95);
+        }
+
         .settings-form input[type="number"] {
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -160,9 +194,10 @@
             padding: 12px 16px;
             color: white;
             font-size: 1rem;
-            width: 100%;
+            flex: 1;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
+            text-align: center;
         }
 
         input[type="number"]::-webkit-inner-spin-button,
@@ -236,20 +271,20 @@
         </div>
         <div class="settings-form">
             <div>
-                <label for="animation-speed">Time on Screen (ms)</label>
-                <input type="number" name="animation-speed" id="animation-speed" value="1000" step="100" min="100">
+                <label for="time-display-numbers">Display duration per number (ms)</label>
+                <input type="number" name="time-display-numbers" id="time-display-numbers" value="1000" step="100" min="100">
             </div>
             <div>
-                <label for="pause-speed">Time Between numbers (ms)</label>
-                <input type="number" name="pause-speed" id="pause-speed" value="100" step="10" min="1">
+                <label for="time-pause">Pause between numbers (ms)</label>
+                <input type="number" name="time-pause" id="time-pause" value="100" step="10" min="1">
             </div>
             <div>
-                <label for="number-count">Numbers to Add</label>
+                <label for="number-count">How many numbers to add</label>
                 <input type="number" name="number-count" id="number-count" value="10" min="2" max="20">
             </div>
             <div class="checkbox-group" onclick="toggleCheckbox(event)">
                 <input type="checkbox" name="include-negative" id="include-negative">
-                <label>Include Negative Numbers</label>
+                <label>Allow negative numbers</label>
             </div>
             <input type="button" value="Start Challenge" onclick="startGame()">
         </div>
@@ -263,8 +298,8 @@
             correctSum = 0;
             toggleDisplay(true);
 
-            const animationSpeed = parseInt(document.getElementById('animation-speed').value);
-            const pauseSpeed = parseInt(document.getElementById('pause-speed').value);
+            const animationSpeed = parseInt(document.getElementById('time-display-numbers').value);
+            const pauseSpeed = parseInt(document.getElementById('time-pause').value);
             const numberCount = parseInt(document.getElementById('number-count').value);
             const includeNegative = document.getElementById('include-negative').checked;
 
